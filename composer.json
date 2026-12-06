@@ -1,6 +1,8 @@
 {
     "name": "misaf/vendra-socialite",
     "description": "Optional OAuth social login (Google, GitHub) for Vendra user panels, built on filament-socialite",
+    "license": "MIT",
+    "type": "vendra-module",
     "keywords": [
         "laravel",
         "filamentphp",
@@ -9,8 +11,6 @@
         "socialite",
         "oauth"
     ],
-    "homepage": "https://github.com/misaf/vendra-socialite",
-    "license": "MIT",
     "authors": [
         {
             "name": "Ehsan Mahmoodi",
@@ -18,51 +18,24 @@
             "role": "Developer"
         }
     ],
-    "type": "vendra-module",
+    "homepage": "https://github.com/misaf/vendra-socialite",
+    "support": {
+        "issues": "https://github.com/misaf/vendra-socialite/issues",
+        "source": "https://github.com/misaf/vendra-socialite"
+    },
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "dutchcodingcompany/filament-socialite": "^3.2",
-        "filament/filament": "^5.6.8",
-        "illuminate/support": "^13.0",
-        "misaf/vendra-support": "^1.0",
-        "misaf/vendra-user": "^1.0",
+        "misaf/vendra-support": "self.version",
+        "misaf/vendra-user": "self.version",
         "spatie/laravel-package-tools": "^1.93.1"
     },
-    "require-dev": {
-        "fakerphp/faker": "^1.24.1",
-        "larastan/larastan": "^3.10.0",
-        "laravel/boost": "^2.4.12",
-        "laravel/pint": "^1.29.3",
-        "misaf/vendra-testing": "^1.0",
-        "mockery/mockery": "^1.6.12",
-        "nunomaduro/collision": "^8.9.4",
-        "orchestra/testbench": "^11.1",
-        "pestphp/pest": "^4.7.5",
-        "pestphp/pest-plugin-laravel": "^4.1",
-        "phpstan/extension-installer": "^1.4.3"
-    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "Misaf\\VendraSocialite\\": "src/"
         }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Misaf\\VendraSocialite\\Tests\\": "tests/"
-        }
-    },
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Misaf\\VendraSocialite\\Providers\\SocialiteServiceProvider"
-            ]
-        }
-    },
-    "scripts": {
-        "analyse": "vendor/bin/phpstan analyse",
-        "format": "vendor/bin/pint",
-        "test": "vendor/bin/pest",
-        "test-coverage": "vendor/bin/pest --coverage"
     },
     "config": {
         "allow-plugins": {
@@ -74,11 +47,12 @@
         "preferred-install": "dist",
         "sort-packages": true
     },
-    "support": {
-        "issues": "https://github.com/misaf/vendra-socialite/issues",
-        "source": "https://github.com/misaf/vendra-socialite"
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Misaf\\VendraSocialite\\Providers\\SocialiteServiceProvider"
+            ]
+        }
     },
-    "minimum-stability": "stable",
-    "prefer-stable": true,
     "$schema": "https://getcomposer.org/schema.json"
 }

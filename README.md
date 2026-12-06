@@ -8,21 +8,48 @@ has no dependency on it. Social buttons render on the login form of the panels
 listed in `config/vendra-socialite.php` and only appear once their provider
 credentials are set.
 
+## Features
+
+- Google and GitHub login on configured Filament panels
+- Existing-user sign-in by email with optional account registration
+- Optional email-domain allow list
+- Tenant-aware storage for linked social identities
+
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.4+
 - Laravel 13
 - Filament 5
+- `misaf/vendra-support`
 - `misaf/vendra-user`
+
+## Installation
+
+```bash
+composer require misaf/vendra-socialite
+php artisan vendor:publish --tag=vendra-socialite-migrations
+php artisan migrate
+```
+
+The service provider registers social login on the configured Filament panels.
 
 ## Configuration
 
-Publish the config with `php artisan vendor:publish --tag=vendra-socialite-config`
-and set the OAuth credentials in `config/services.php` / `.env`:
+Publish the package configuration and set the OAuth credentials in
+`config/services.php` / `.env`:
 
+```bash
+php artisan vendor:publish --tag=vendra-socialite-config
 ```
-GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / GOOGLE_REDIRECT_URI=https://<app>/admin/oauth/callback/google
-GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET / GITHUB_REDIRECT_URI=https://<app>/admin/oauth/callback/github
+
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=https://example.test/admin/oauth/callback/google
+
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GITHUB_REDIRECT_URI=https://example.test/admin/oauth/callback/github
 ```
 
 Optional environment values:
@@ -33,8 +60,11 @@ Optional environment values:
 
 ## Testing
 
+Run the package checks from the project root:
+
 ```bash
-composer test
+php artisan test --compact --testsuite=vendra-socialite
+composer stan
 ```
 
 ## License

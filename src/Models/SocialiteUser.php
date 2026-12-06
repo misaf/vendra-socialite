@@ -7,13 +7,10 @@ namespace Misaf\VendraSocialite\Models;
 use DutchCodingCompany\FilamentSocialite\Models\SocialiteUser as BaseSocialiteUser;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
-use Misaf\VendraSupport\Traits\BelongsToTenant;
+use Misaf\VendraSupport\Tenancy\BelongsToTenant;
 
 /**
- * Tenant-aware socialite identity. Extends the package model so it maps to the
- * tenant-scoped `socialite_users` table, and overrides the base finders so
- * lookups and inserts honour the tenant scope (the base uses `self`, which
- * resolves to the parent class and would bypass tenancy).
+ * The base finders are overridden because they use `self`, which bypasses tenancy.
  */
 final class SocialiteUser extends BaseSocialiteUser
 {
@@ -21,7 +18,7 @@ final class SocialiteUser extends BaseSocialiteUser
 
     public static function findForProvider(string $provider, SocialiteUserContract $oauthUser): ?self
     {
-        return static::query()
+        return self::query()
             ->where('provider', $provider)
             ->where('provider_id', $oauthUser->getId())
             ->first();
@@ -29,9 +26,9 @@ final class SocialiteUser extends BaseSocialiteUser
 
     public static function createForProvider(string $provider, SocialiteUserContract $oauthUser, Authenticatable $user): self
     {
-        return static::query()->create([
-            'user_id'     => $user->getKey(),
-            'provider'    => $provider,
+        return self::query()->create([
+            'user_id' => $user->getKey(),
+            'provider' => $provider,
             'provider_id' => $oauthUser->getId(),
         ]);
     }
